@@ -1,0 +1,189 @@
+name: Singularity
+options:
+  bundleIdPrefix: io.github.koc-z3.singularity
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Ad-hoc signing; scripts/build-dmg.sh signs the release (PLAN.md §39 D9).
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: NO
+    GENERATE_INFOPLIST_FILE: NO
+packages:
+  SwiftTerm:
+    url: https://github.com/migueldeicaza/SwiftTerm.git
+    exactVersion: "1.13.0"
+targets:
+  Singularity:
+    type: application
+    platform: macOS
+    sources:
+      - path: AA
+        excludes:
+          - "Info.plist"
+          - "Singularity.entitlements"
+      # Now playing (PLAN.md §10): run by /usr/bin/perl, which loads the
+      # MediaRemoteAdapter framework embedded below.
+      - path: vendor/mediaremote-adapter/bin/mediaremote-adapter.pl
+        buildPhase: resources
+      # AI usage (PLAN.md §30): OpenUsage 0.6.28's plugins and host JS,
+      # copied as folders into Resources/plugins and Resources/host-js.
+      - path: vendor/openusage-0.6.28/plugins
+        type: folder
+        buildPhase: resources
+      - path: vendor/openusage-0.6.28/host-js
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: SwiftTerm
+      - target: singularity-bridge
+        embed: false
+      - target: MediaRemoteAdapter
+        embed: true
+        link: false
+    postBuildScripts:
+      - name: Embed singularity-bridge
+        script: |
+          cp "$BUILT_PRODUCTS_DIR/singularity-bridge" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/singularity-bridge"
+        inputFiles:
+          - $(BUILT_PRODUCTS_DIR)/singularity-bridge
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/singularity-bridge
+    info:
+      path: AA/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSMultipleInstancesProhibited: true
+        NSAppleEventsUsageDescription: Singularity selects the terminal tab an agent is running in when you click its row in the notch, and reads what Music or Spotify is playing.
+        NSCalendarsFullAccessUsageDescription: Singularity shows your next event at the top of the notch.
+        NSLocationUsageDescription: Singularity shows the weather where you are at the top of the notch.
+        NSLocationWhenInUseUsageDescription: Singularity shows the weather where you are at the top of the notch.
+    entitlements:
+      path: AA/Singularity.entitlements
+      properties:
+        # Hardened runtime blocks Apple Events without it (exact-tab jump).
+        com.apple.security.automation.apple-events: true
+        # Hardened runtime: Location Services for the top-bar weather (§27).
+        com.apple.security.personal-information.location: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.koc-z3.singularity
+        ENABLE_APP_SANDBOX: NO
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_PREVIEWS: YES
+        DEAD_CODE_STRIPPING: YES
+        CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION: YES
+  # ungive/mediaremote-adapter v0.9.0 (BSD-3), built from the vendored
+  # source; the settings mirror its CMakeLists.txt. Perl calls into its
+  # exported symbols, so they must stay visible.
+  MediaRemoteAdapter:
+    type: framework
+    platform: macOS
+    sources:
+      - path: vendor/mediaremote-adapter/src/adapter
+      - path: vendor/mediaremote-adapter/src/private
+      - path: vendor/mediaremote-adapter/src/utility
+      - path: vendor/mediaremote-adapter/include/MediaRemoteAdapter.h
+        headerVisibility: public
+    settings:
+      base:
+        PRODUCT_NAME: MediaRemoteAdapter
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.koc-z3.singularity.MediaRemoteAdapter
+        GENERATE_INFOPLIST_FILE: YES
+        CLANG_ENABLE_OBJC_ARC: YES
+        GCC_SYMBOLS_PRIVATE_EXTERN: NO
+        DEFINES_MODULE: NO
+        SKIP_INSTALL: YES
+        GCC_WARN_INHIBIT_ALL_WARNINGS: YES
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/vendor/mediaremote-adapter/src $(SRCROOT)/vendor/mediaremote-adapter/include"
+        OTHER_LDFLAGS: "-framework Foundation -framework AppKit -framework UniformTypeIdentifiers"
+  SingularityPTYTest:
+    type: tool
+    platform: macOS
+    sources:
+      - path: AA-PTYTest
+    dependencies:
+      - package: SwiftTerm
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.koc-z3.singularity.ptytest
+        SKIP_INSTALL: YES
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        DEAD_CODE_STRIPPING: YES
+  singularity-bridge:
+    type: tool
+    platform: macOS
+    sources:
+      - path: AA-Bridge
+      - path: AA/BridgeProtocol.swift
+      - path: AA/TerminalTab.swift
+    settings:
+      base:
+        PRODUCT_NAME: singularity-bridge
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.koc-z3.singularity.bridge
+        SKIP_INSTALL: YES
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        DEAD_CODE_STRIPPING: YES
+  SingularityHooksTest:
+    type: tool
+    platform: macOS
+    sources:
+      - path: AA-HooksTest
+      - path: AA/BridgeProtocol.swift
+      - path: AA/ClaudeHookInstaller.swift
+      - path: AA/PluginHookInstallers.swift
+      - path: AA/KeychainStore.swift
+      - path: AA/AppLogger.swift
+      - path: AA/TranscriptTail.swift
+      - path: AA/AgentSession.swift
+      - path: AA/ScreenSignature.swift
+      - path: AA/PluginLogLine.swift
+      - path: AA/HermesConfigEditor.swift
+      - path: AA/AppDataCleanup.swift
+      - path: AA/BridgeInstaller.swift
+      - path: AA/ShortcutKeys.swift
+      - path: AA/TerminalTab.swift
+      - path: AA/BrowserAddress.swift
+      - path: AA/TerminalSession.swift
+      - path: AA/ExtensionPackage.swift
+      - path: AA/ExtensionCompat.swift
+      - path: AA/NowPlaying.swift
+      - path: AA/BatteryMonitor.swift
+      - path: AA/CalendarMonitor.swift
+      - path: AA/Bookmarks.swift
+      - path: AA/MonthGrid.swift
+      - path: AA/AttentionPopupTimer.swift
+      - path: AA/FinishAlerts.swift
+      - path: AA/Visualizer.swift
+      - path: AA/Shelf.swift
+      - path: AA/UsagePlugins/PluginHostLS.swift
+      - path: AA/UsagePlugins/PluginHostCcusage.swift
+      - path: AA/UsagePlugins/PluginRuntime.swift
+      - path: AA/UsagePlugins/PluginHostFiles.swift
+      - path: AA/UsagePlugins/PluginModel.swift
+      - path: AA/TopBarLayout.swift
+      - path: AA/WeatherData.swift
+      - path: AA/UsagePlugins/PluginHostNet.swift
+      - path: AA/UsagePlugins/UsageFormat.swift
+      - path: AA/ClosedNotchFit.swift
+      - path: AA/BrowserZoom.swift
+      - path: AA/ScreenChoice.swift
+      - path: AA/AgentHooks.swift
+      - path: AA/AccessibilityPolicy.swift
+      - path: AA/NotchLock.swift
+      - path: AA/BrowserMedia.swift
+      - path: AA/LegacyRename.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.koc-z3.singularity.hookstest
+        SKIP_INSTALL: YES
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        DEAD_CODE_STRIPPING: YES

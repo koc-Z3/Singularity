@@ -1,0 +1,34 @@
+Singularity promo v7 — credits
+
+Footage
+  Screen recordings of Singularity, made with Screen Studio on 5 Dec 2026 (owner's own recordings).
+  Web pages shown inside the notch browser (YouTube, Google) are shown sharp, as the owner asked: the
+  YouTube page shows the Billie Jean music video and its thumbnails; its ads are blocked by uBlock Origin
+  Lite (GPL-3.0, installed from its GitHub release). The song's title is visible as text in Singularity's media item, and its
+  artwork appears as a tiny thumbnail in the top bar and the closed notch. The macOS menu bar outside
+  the notch is black.
+
+Characters
+  Singularity's invader: the app's own pixel mascot (AA/PixelMascotView.swift); in orange, it is
+  also the app icon shown on the title and end cards (marketing/logo/make_icon.py).
+  Clawd: Claude Code's mascot, drawn cell for cell after the logo in Claude Code's banner (animation after
+  the Lemo-Opuscar living-screencast demo, clawd.js). Claude Code and Clawd belong to Anthropic;
+  Singularity is an independent project, not affiliated with Anthropic.
+
+Music
+  "Billie Jean" (Michael Jackson), about 51 seconds from its first beat, as it played in the owner's own
+  screen recording of YouTube. All rights belong to its rights holders; it is not licensed for this film,
+  and the owner accepted that platforms may mute or claim the video.
+  Original intro, foley and end-card ring written for this film (score.py), rendered with the Lemo-Opuscar
+  sampler. They quote no song.
+  Samples (CC0): Versilian Community Sample Library (Versilian Studios) — vibraphone, bowed vibraphone,
+  glockenspiel, harp, hand chimes, toms, woodblock, shaker.
+
+Type
+  Inter and Inter Display by Rasmus Andersson — SIL Open Font License 1.1 (fonts/OFL.txt).
+
+Tools
+  Lemo-Opuscar (style "dark-keynote", sampler), ffmpeg, Pillow, NumPy. uBlock Origin Lite (in the notch browser).
+
+Owner
+  GitHub koc-Z3 · X @ktsz_3 · Reddit u/koc_Z3 · github.com/koc-Z3/Singularity

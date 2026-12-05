@@ -1,0 +1,64 @@
+1
+00:00:00,300 --> 00:00:06,200
+A browser, right in the notch.
+
+2
+00:00:03,200 --> 00:00:06,200
+youtube.com/watch?v=…
+
+3
+00:00:06,400 --> 00:00:12,300
+Play music. It shows up in the top bar.
+
+4
+00:00:12,300 --> 00:00:17,300
+Close the notch. The music keeps going.
+
+5
+00:00:17,400 --> 00:00:20,100
+Your calendar, one click away.
+
+6
+00:00:20,100 --> 00:00:24,900
+Hover a day to see what's on.
+
+7
+00:00:25,000 --> 00:00:34,200
+Real terminals. Run Claude Code…
+
+8
+00:00:26,900 --> 00:00:29,700
+cd singularity-demo · claude
+
+9
+00:00:29,700 --> 00:00:34,200
+What does calc.py do? Answer in one sentence.
+
+10
+00:00:34,200 --> 00:00:40,200
+…and OpenCode, side by side.
+
+11
+00:00:35,800 --> 00:00:38,400
+opencode run "Write a unit test for add() in calc.py"
+
+12
+00:00:40,200 --> 00:00:42,000
+Close it. They keep working.
+
+13
+00:00:42,000 --> 00:00:44,590
+Needs your OK? It drops down.
+
+14
+00:00:44,590 --> 00:00:46,200
+One click.
+
+15
+00:00:46,200 --> 00:00:49,400
+And it tells you when they're done.
+
+16
+00:00:49,500 --> 00:00:57,000
+⌘-drag to rearrange the top bar.
+
