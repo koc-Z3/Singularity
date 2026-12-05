@@ -46,7 +46,7 @@ You answer it there and continue your work.
 - Optional: one or more coding agents (Claude Code, Codex, OpenCode, OpenClaw, Hermes).
 - Optional: Node.js or Bun, for the cost lines of AI usage (see [Privacy and network use](#privacy-and-network-use)).
 
-## Install Singularity
+## Quick start: Install Singularity
 
 Singularity is free. The app has an ad-hoc signature. Apple does not notarise it, because the project does not have a paid Apple Developer membership.
 ### Install with one command
