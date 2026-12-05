@@ -49,7 +49,19 @@ You answer it there and continue your work.
 ## Install Singularity
 
 Singularity is free. The app has an ad-hoc signature. Apple does not notarise it, because the project does not have a paid Apple Developer membership.
-For this reason, macOS stops the first launch. Do the steps that follow one time.
+### Install with one command
+
+Open Terminal and enter:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/koc-Z3/Singularity/main/scripts/install.sh | bash
+```
+
+The command downloads the latest release, checks its SHA-256, copies `Singularity` to the `Applications` folder and opens it. A download with `curl` is not quarantined, so macOS does not stop the first launch. The script is in [scripts/install.sh](scripts/install.sh).
+
+### Install from the DMG
+
+macOS stops the first launch of an app from a downloaded DMG, because Apple does not notarise it. Do the steps that follow one time.
 
 1. Download `Singularity-<version>.dmg` from the [Releases page](https://github.com/koc-Z3/Singularity/releases).
 2. Open the DMG file.
