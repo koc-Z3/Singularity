@@ -37,6 +37,7 @@ curl -fsSL https://raw.githubusercontent.com/koc-Z3/Singularity/main/scripts/ins
 - [自定义 Singularity](#自定义-singularity)
 - [隐私与网络使用](#隐私与网络使用)
 - [从源代码构建 Singularity](#从源代码构建-singularity)
+- [项目结构](#项目结构)
 - [卸载 Singularity](#卸载-singularity)
 - [故障排除](#故障排除)
 - [已知限制](#已知限制)
@@ -318,6 +319,36 @@ xcodebuild -project Singularity.xcodeproj -scheme SingularityHooksTest -configur
 
 ```bash
 build/dd/Build/Products/Debug/SingularityHooksTest
+```
+
+## 项目结构
+
+```text
+Singularity/
+├── AA/                        应用的源代码（Swift、SwiftUI）
+│   ├── UsagePlugins/          为 AI 用量项运行 OpenUsage 的服务商插件
+│   └── Assets.xcassets/       应用图标和图片
+├── AA-Bridge/                 singularity-bridge：把智能体的请求从钩子传给应用
+├── AA-HooksTest/              测试套件（命令行工具，每项检查输出 PASS 或 FAIL）
+├── AA-PTYTest/                终端（SwiftTerm）层的冒烟测试
+├── Singularity.xcodeproj/     Xcode 项目，由 XcodeGen 根据 project.yml 生成
+├── project.yml                XcodeGen 设置：目标、构建设置、Info.plist 和权限
+├── scripts/
+│   ├── build-dmg.sh           构建通用版应用和 DMG，并做隐私检查
+│   └── install.sh             一条命令安装脚本
+├── vendor/
+│   ├── mediaremote-adapter/   读取正在播放的歌曲（BSD-3-Clause）
+│   └── openusage-0.6.28/      OpenUsage 的服务商插件（MIT）
+├── docs/images/               本 README 的截图、演示动图和吉祥物
+├── marketing/
+│   ├── logo/                  图标及其生成方式（make_icon.py）
+│   └── launch-video/          宣传片：剪辑脚本、配乐、创意说明、录制日志
+├── LICENSE                    GPL-3.0
+├── LICENSES/                  Singularity 所用项目的许可证全文
+├── THIRD_PARTY_LICENSES.md    Singularity 使用了什么，以及各自的许可证
+├── PLAN.md                    开发计划和状态日志
+├── RELEASE_CHECK.md           发布检查及其结果
+└── *_PLAN.md, agent.md        较早的计划和给 AI 编程智能体的说明
 ```
 
 ## 卸载 Singularity

@@ -37,6 +37,7 @@ curl -fsSL https://raw.githubusercontent.com/koc-Z3/Singularity/main/scripts/ins
 - [Customise Singularity](#customise-singularity)
 - [Privacy and network use](#privacy-and-network-use)
 - [Build Singularity from the source code](#build-singularity-from-the-source-code)
+- [Project layout](#project-layout)
 - [Uninstall Singularity](#uninstall-singularity)
 - [Troubleshooting](#troubleshooting)
 - [Known limits](#known-limits)
@@ -318,6 +319,36 @@ xcodebuild -project Singularity.xcodeproj -scheme SingularityHooksTest -configur
 
 ```bash
 build/dd/Build/Products/Debug/SingularityHooksTest
+```
+
+## Project layout
+
+```text
+Singularity/
+├── AA/                        The app's source code (Swift, SwiftUI)
+│   ├── UsagePlugins/          Runs the OpenUsage provider plugins for the AI usage item
+│   └── Assets.xcassets/       App icon and images
+├── AA-Bridge/                 singularity-bridge: carries agent requests from the hooks to the app
+├── AA-HooksTest/              The test suite (a command-line tool; prints PASS or FAIL per check)
+├── AA-PTYTest/                Smoke tests for the terminal (SwiftTerm) layer
+├── Singularity.xcodeproj/     Xcode project, made from project.yml by XcodeGen
+├── project.yml                XcodeGen settings: targets, build settings, Info.plist and entitlements
+├── scripts/
+│   ├── build-dmg.sh           Builds the universal app and the DMG, with a privacy check
+│   └── install.sh             The one-command installer
+├── vendor/
+│   ├── mediaremote-adapter/   Reads the song that plays (BSD-3-Clause)
+│   └── openusage-0.6.28/      OpenUsage's provider plugins (MIT)
+├── docs/images/               Screenshots, demo clips and the mascot for this README
+├── marketing/
+│   ├── logo/                  The icon and how it is made (make_icon.py)
+│   └── launch-video/          The promo film: edit script, music score, treatment, recording log
+├── LICENSE                    GPL-3.0
+├── LICENSES/                  Licence texts of the projects that Singularity uses
+├── THIRD_PARTY_LICENSES.md    What Singularity uses, and under which licence
+├── PLAN.md                    The development plan and status log
+├── RELEASE_CHECK.md           The release check and its results
+└── *_PLAN.md, agent.md        Older plans and notes for AI coding agents
 ```
 
 ## Uninstall Singularity
