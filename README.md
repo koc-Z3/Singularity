@@ -34,7 +34,7 @@ curl -fsSL https://raw.githubusercontent.com/koc-Z3/Singularity/main/scripts/ins
 
 - [What Singularity does](#what-singularity-does)
 - [Requirements](#requirements)
-- [Install Singularity](#install-singularity)
+- [Quick start: Install Singularity](#quick-start-install-singularity)
 - [Give the permissions](#give-the-permissions)
 - [Connect your coding agents](#connect-your-coding-agents)
 - [Use Singularity](#use-singularity)

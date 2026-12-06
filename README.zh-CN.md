@@ -34,7 +34,7 @@ curl -fsSL https://raw.githubusercontent.com/koc-Z3/Singularity/main/scripts/ins
 
 - [Singularity 的功能](#singularity-的功能)
 - [系统要求](#系统要求)
-- [安装 Singularity](#安装-singularity)
+- [快速开始：安装 Singularity](#快速开始安装-singularity)
 - [授予权限](#授予权限)
 - [连接你的编程智能体](#连接你的编程智能体)
 - [使用 Singularity](#使用-singularity)
@@ -86,7 +86,7 @@ curl -fsSL https://raw.githubusercontent.com/koc-Z3/Singularity/main/scripts/ins
 - 可选：一个或多个编程智能体（Claude Code、Codex、OpenCode、OpenClaw、Hermes）。
 - 可选：Node.js 或 Bun，用于 AI 用量的费用明细（见[隐私与网络使用](#隐私与网络使用)）。
 
-## 安装 Singularity
+## 快速开始：安装 Singularity
 
 > **你必须允许的事项。** Singularity 是免费的，没有付费的 Apple 开发者许可，因此 Apple 不会为它做公证。
 >
