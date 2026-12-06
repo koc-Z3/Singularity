@@ -1,10 +1,8 @@
 <p align="center">
   <img src="marketing/logo/singularity-icon-1024.png" width="128" alt="Singularity icon: a black hole with the notch's pixel mascot in orbit">
-  &nbsp;&nbsp;
-  <img src="docs/images/mascot.gif" width="72" alt="Singularity's pixel mascot">
 </p>
 
-<h1 align="center">Singularity</h1>
+<h1 align="center">Singularity&nbsp;<img src="docs/images/mascot.gif" height="34" alt=""></h1>
 
 <p align="center"><b>Terminal and browser, all in one notch.</b></p>
 

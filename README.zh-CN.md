@@ -1,10 +1,8 @@
 <p align="center">
   <img src="marketing/logo/singularity-icon-1024.png" width="128" alt="Singularity 图标：一个黑洞，刘海的像素吉祥物在其轨道上运行">
-  &nbsp;&nbsp;
-  <img src="docs/images/mascot.gif" width="72" alt="Singularity 的像素吉祥物">
 </p>
 
-<h1 align="center">Singularity</h1>
+<h1 align="center">Singularity&nbsp;<img src="docs/images/mascot.gif" height="34" alt=""></h1>
 
 <p align="center"><b>终端和浏览器，都在同一个刘海里。</b></p>
 
