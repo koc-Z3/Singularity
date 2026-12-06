@@ -21,10 +21,7 @@ Singularity 把终端、网页浏览器和你的编程智能体放进 Mac 的刘
 当智能体请求权限或提出问题时，刘海会显示该请求。
 你在那里作答，然后继续工作。
 
-<p align="center">
-  <a href="https://github.com/koc-Z3/Singularity/releases/download/v0.1.0/singularity-promo.mp4"><img src="docs/images/promo-poster.jpg" width="800" alt="观看这段 65 秒的 Singularity 影片"></a>
-  <br><sub>点击图片观看影片（65 秒，含声音）。</sub>
-</p>
+https://github.com/user-attachments/assets/87cf8746-dcde-4207-9f9d-1f0abf2968bb
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/koc-Z3/Singularity/main/scripts/install.sh | bash

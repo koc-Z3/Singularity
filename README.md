@@ -21,10 +21,7 @@ Singularity puts a terminal, a web browser and your coding agents into the notch
 When an agent asks for permission or asks a question, the notch shows the request.
 You answer it there and continue your work.
 
-<p align="center">
-  <a href="https://github.com/koc-Z3/Singularity/releases/download/v0.1.0/singularity-promo.mp4"><img src="docs/images/promo-poster.jpg" width="800" alt="Watch the 65-second film about Singularity"></a>
-  <br><sub>Click the image to watch the film (65 s, with sound).</sub>
-</p>
+https://github.com/user-attachments/assets/87cf8746-dcde-4207-9f9d-1f0abf2968bb
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/koc-Z3/Singularity/main/scripts/install.sh | bash
