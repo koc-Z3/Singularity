@@ -134,6 +134,9 @@ EXTRA = {'c': [(27.3, 29.1, (399, 679, 500, 18)),          # Claude's activity l
                (31.9, 33.7, (399, 679, 500, 18))]}         # and "Read · /Users/<name>/…/calc.py" (OCR, 10 fps)
 BLACK = {'a': [(0.0, 11.95, (408, 2, 338, 29), 14.5)],
          'c': [(13.44, 27.8, (341, 90, 88, 50), 0)]}   # the banner's own Clawd once ours hops out of it (§49)   # the media slot until Billie Jean takes it (11.9 s)
+# YouTube's country code ("AU") beside its logo reveals where the owner is (§51): fill it with the header colour
+# just left of it (the header takes the video's tint, so a fixed colour would show).
+FILL = {'a': [(8.0, 25.3, (505, 112, 15, 11))], 'b': [(1.0, 99, (505, 112, 15, 11))], 'd': [(0.0, 99, (505, 112, 15, 11))]}
 
 
 # ---------------------------------------------------------------- pointer data
@@ -558,6 +561,12 @@ def apply_privacy(img, clip, ts, off):
     for t0, t1, r in EXTRA.get(clip, []):
         if t0 <= ts < t1:
             blur_box(img, box(r), strength=20, dim=.55)
+    for t0, t1, r in FILL.get(clip, []):
+        if t0 <= ts < t1:
+            b = clamp(box(r))
+            sx, sy = b[0] - 3, (b[1] + b[3]) // 2
+            if b[2] > b[0] and b[3] > b[1] and 0 <= sx < img.width and 0 <= sy < img.height:
+                ImageDraw.Draw(img).rectangle(b, fill=img.getpixel((sx, sy)))
     for t0, t1, r, rad in BLACK.get(clip, []):
         if t0 <= ts < t1:
             ImageDraw.Draw(img).rounded_rectangle(box(r), rad * PX, fill=(0, 0, 0))

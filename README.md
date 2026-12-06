@@ -1,12 +1,36 @@
-<p align="center"><img src="marketing/logo/singularity-icon-1024.png" width="160" alt="Singularity icon: a black hole with the notch's pixel mascot in orbit"></p>
+<p align="center">
+  <img src="marketing/logo/singularity-icon-1024.png" width="128" alt="Singularity icon: a black hole with the notch's pixel mascot in orbit">
+  &nbsp;&nbsp;
+  <img src="docs/images/mascot.gif" width="72" alt="Singularity's pixel mascot">
+</p>
 
-# Singularity
+<h1 align="center">Singularity</h1>
+
+<p align="center"><b>Terminal and browser, all in one notch.</b></p>
+
+<p align="center">
+  English | <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/koc-Z3/Singularity/releases/latest"><img src="https://img.shields.io/github/v/release/koc-Z3/Singularity?style=flat-square&color=E8865A" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/macOS-14%2B-111827?style=flat-square&logo=apple&logoColor=white" alt="macOS 14 or later">
+  <img src="https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-111827?style=flat-square" alt="Apple silicon and Intel">
+  <img src="https://img.shields.io/badge/License-GPL--3.0-111827?style=flat-square" alt="GPL-3.0 license">
+</p>
 
 Singularity puts a terminal, a web browser and your coding agents into the notch of your Mac.
 When an agent asks for permission or asks a question, the notch shows the request.
 You answer it there and continue your work.
 
-<!-- Demo video: put the exported GIF at docs/media/singularity-demo.gif and remove this comment. -->
+<p align="center">
+  <a href="https://github.com/koc-Z3/Singularity/releases/download/v0.1.0/singularity-promo.mp4"><img src="docs/images/promo-poster.jpg" width="800" alt="Watch the 65-second film about Singularity"></a>
+  <br><sub>Click the image to watch the film (65 s, with sound).</sub>
+</p>
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/koc-Z3/Singularity/main/scripts/install.sh | bash
+```
 
 - [What Singularity does](#what-singularity-does)
 - [Requirements](#requirements)
@@ -14,6 +38,7 @@ You answer it there and continue your work.
 - [Give the permissions](#give-the-permissions)
 - [Connect your coding agents](#connect-your-coding-agents)
 - [Use Singularity](#use-singularity)
+- [Keyboard shortcuts](#keyboard-shortcuts)
 - [Customise Singularity](#customise-singularity)
 - [Privacy and network use](#privacy-and-network-use)
 - [Build Singularity from the source code](#build-singularity-from-the-source-code)
@@ -38,6 +63,21 @@ You answer it there and continue your work.
 | Displays | Show the notch on the built-in screen, on the main screen, on a screen that you select, or on the screen that has the pointer. |
 | Keyboard | When the pointer is in the open notch, you can type into it without a click. When the pointer goes out, the keyboard goes back to your app. |
 
+<p align="center">
+  <img src="docs/images/browser.png" width="640" alt="A browser tab in the open notch, with the song in the top bar">
+</p>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/permission.png" alt="Three agents in the notch: Claude Code needs approval, with Deny, Allow Once, Bypass and Ignore"><br><sub>Answer your agents</sub></td>
+    <td align="center"><img src="docs/images/calendar.png" alt="The calendar in the top bar: 25 December shows Christmas Day and Christmas dinner"><br><sub>Your calendar, one click away</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/finish-alert.png" alt="The closed notch says OpenCode done · 45s"><br><sub>Finish alerts in the closed notch</sub></td>
+    <td align="center"><img src="docs/images/closed-notch-music.png" alt="The closed notch shows the album art and moving bars while music plays"><br><sub>Music in the closed notch</sub></td>
+  </tr>
+</table>
+
 ## Requirements
 
 - macOS 14 Sonoma or later. Browser extensions need macOS 15.4 or later.
@@ -47,6 +87,13 @@ You answer it there and continue your work.
 - Optional: Node.js or Bun, for the cost lines of AI usage (see [Privacy and network use](#privacy-and-network-use)).
 
 ## Quick start: Install Singularity
+
+> **What you have to allow.** Singularity is free and has no paid Apple Developer licence, so Apple does not notarise it.
+>
+> - **One-command install:** no extra step. A download with `curl` is not quarantined, so macOS opens the app.
+> - **DMG install:** one time, click **Open Anyway** in **System Settings** > **Privacy & Security** (steps below).
+> - **Both:** turn on **Accessibility** for Singularity, or the ⌘O shortcut does nothing. macOS asks for Calendars, Location Services and Automation only when you use those items. See [Give the permissions](#give-the-permissions).
+> - **After each update:** macOS sees the new version as a new app. Turn on the permissions again.
 
 Singularity is free. The app has an ad-hoc signature. Apple does not notarise it, because the project does not have a paid Apple Developer membership.
 ### Install with one command
@@ -140,12 +187,16 @@ If Singularity is not open, the bridge stops at once. The agent then asks you in
 
 ### Terminal and browser tabs
 
+<p align="center"><img src="docs/images/demo-browser.gif" width="720" alt="The notch opens, a click on the globe opens a browser tab, and an address is typed"></p>
+
 - Click the terminal symbol in the tab bar to open a new terminal.
 - Click the globe symbol to open a new browser tab. First, turn on **Browser tabs** in **Settings** > **Browser**.
 - Click **×** on a tab to close it.
 - Drag a file from the file shelf onto a terminal tab. The terminal types the path of the file.
 
 ### Answer an agent
+
+<p align="center"><img src="docs/images/demo-permission.gif" width="720" alt="A permission request drops down below the closed notch; one click on Allow Once"></p>
 
 When an agent needs you, a small panel opens below the notch. The full notch does not open, so the panel does not cover your work.
 
@@ -163,9 +214,24 @@ For a question, click an option. To write your own answer, click **Other… type
 
 ### Top bar
 
+<p align="center"><img src="docs/images/top-bar.png" width="600" alt="Hold ⌘: dashed outlines show around the top-bar items"></p>
+
+<p align="center"><img src="docs/images/demo-top-bar.gif" width="720" alt="Hold ⌘ and drag the battery to a new place in the top bar"></p>
+
 - Hold **⌘** and drag an item to move it to a different position.
 - Click the media item, the calendar item or the AI usage item to see more.
 - If there is not sufficient space, Settings does not let you add more items.
+
+## Keyboard shortcuts
+
+| Shortcut | What it does | Where |
+|---|---|---|
+| **⌘O** | Opens or closes the notch. It also unlocks a locked notch. | In every app |
+| **⌘L** | Locks the open notch, so it stays open. Press again to unlock. | While the notch is open |
+| Hold **⌘** and drag | Moves an item of the top bar | In the top bar |
+| **⌘**-click a bookmark | Opens the bookmark in a new browser tab | In a browser tab |
+
+To change **⌘O** or **⌘L**, open the notch, click the gear icon and click **Shortcut Keys**. Click a shortcut and press the new keys. Press Esc to cancel. A shortcut must contain ⌘, ⌃ or ⌥. The shortcuts need the Accessibility permission.
 
 ## Customise Singularity
 

@@ -3426,7 +3426,37 @@ Fix (Claude codes: small edits):
 - Locally: the worktree branch moves to the new commit; a `pre-push` hook (local only) refuses any push of the old
   history to `koc-Z3/Singularity`, because older checkouts and branches on this Mac still hold it.
 
+## 51. README: media, permissions guide, shortcuts, 简体中文 — owner's request, approved ("Yes, go ahead"), done
+
+Owner (5 Dec 2026): users may need to allow things without a paid licence — put that in the guide; the promo
+video; screenshots of the notch features (like yetone/magpie and erha19/ping-island); the mascot as a visual;
+the default shortcut keys; an English / 简体中文 switch; "Allow opencode to help you".
+
+1. **Layout** (ping-island style): centred icon + animated orange invader (from `PixelMascotView`), title, tagline,
+   badges (release, macOS 14+, licence GPL-3.0), "English | 简体中文" line, one hero image, then short demo clips.
+   Images live in `docs/images/` (PNG ≤ 400 KB each, GIF ≤ 4 MB each; total ≤ 15 MB).
+2. **Screenshots and clips** come from the finished promo v7 (already OCR-checked for personal data), cropped to
+   the recording window (no captions, no stage): browser, music in the closed notch, calendar, two agents,
+   permission request, finish alert, ⌘-drag top bar. Clips are silent GIFs (12 fps, 800 px). Each is re-checked
+   with OCR for home path, name, e-mail before commit.
+3. **Video:** the full film (with Billie Jean) as an asset of the v0.1.0 release, linked from a poster image.
+   Not committed to git. Risk: the song may draw a DMCA notice against the release asset (owner's call).
+4. **"What you must allow"** box near the top of Install: one-command install → no Open Anyway; DMG → Open Anyway
+   once; both → Accessibility (for ⌘O), and on use Calendar, Location (weather), Automation for Music/Spotify
+   where macOS asks; after each update macOS asks again (ad-hoc signature). Taken from the code, not guessed.
+5. **Shortcut keys** table: ⌘O open/close (global, configurable), ⌘L lock (open notch, configurable), hold ⌘ +
+   drag to move top-bar items, ⌘-click a bookmark for a new tab; and where to change them.
+6. **README.zh-CN.md:** OpenCode free model translates the finished English README (watchdog per CLAUDE.md),
+   Claude reviews. Code blocks, links and image paths unchanged.
+7. **Fix OpenCode first:** `~/.config/opencode/opencode.json` got an `mcp.servers.browse` block (09:29 today) that
+   OpenCode 1.18.21 rejects, so OpenCode cannot start. Back up the file, move the entry to `mcp.browse` with
+   `enabled: true`, drop the keys the schema refuses; nothing else changes.
+
+Claude codes 1–5 (images and small README edits); OpenCode does 6.
+
 ## Status log
+
+- **2026-12-06** — §51 done: README has a centred icon + animated orange invader (`docs/images/mascot.gif`), badges, an English | 简体中文 switch, the film behind a poster (release asset `singularity-promo.mp4` of the draft v0.1.0), the one-command install, a "What you have to allow" box, five screenshots and three silent demo GIFs cut from the film (8.4 MB in `docs/images/`), and a Keyboard shortcuts section. `README.zh-CN.md` translated by OpenCode (deepseek-v4.1-flash-free, run with the desktop app's 2.4.3 CLI; the npm 1.18 CLI fails on the 2.x database and config), checked by Claude: same structure, all images, URLs and in-page links valid. YouTube showed its country code ("AU") beside its logo: painted out of the browser screenshot and of the film (`FILL` in `promo/build.py`, the header colour beside it); the film re-rendered and read by OCR at 4 fps; all images and GIF frames read by OCR. RECORDING_LOG row 78.
 
 - **2026-12-05** — §50 done: the repository is ready to publish. `koc-Z3/Singularity` is a new private repository whose history starts with one commit of these files (author `koc-Z3`, GitHub noreply address); the old history, pull request #1 and the old draft release are in the private `koc-Z3/Singularity-archive`. The draft release v0.1.0 is re-created in the new repository with an ad-hoc signed universal DMG (SHA-256 `98ee4275a55d69676323e94e0484f78c6d2e8141da4f4de5307afdf99ee66755`); no certificate, and none of its 80 files holds a home path, name, email or city. The DMG script's privacy check stops a build with a planted home path or name. Suite 610/610. Scan of the new commit: no owner name, email, team or certificate ID, home path, machine name or city. A local `pre-push` hook refuses pushes of the old history to the new repository. Making it public is the owner's click.
 
